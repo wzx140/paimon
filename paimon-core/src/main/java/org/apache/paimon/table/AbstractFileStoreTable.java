@@ -428,7 +428,7 @@ abstract class AbstractFileStoreTable implements FileStoreTable {
                     if (!Objects.equals(oldValue, newValue)
                             && !SchemaManager.isUnchangedNormalizedKey(
                                     k, oldValue, newValue, tableSchema)) {
-                        SchemaManager.checkAlterTableOption(oldOptions, k, oldValue, newValue);
+                        SchemaManager.checkDynamicTableOption(oldOptions, k, oldValue, newValue);
                     }
                 });
     }

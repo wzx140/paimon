@@ -136,6 +136,11 @@ public interface SchemaManager extends Serializable {
                 key, oldValue, newValue, primaryKeys, partitionKeys);
     }
 
+    static void checkDynamicTableOption(
+            Map<String, String> options, String key, @Nullable String oldValue, String newValue) {
+        SchemaManagerUtils.checkDynamicTableOption(options, key, oldValue, newValue);
+    }
+
     static void checkAlterTableOption(
             Map<String, String> options, String key, @Nullable String oldValue, String newValue) {
         SchemaManagerUtils.checkAlterTableOption(options, key, oldValue, newValue);
