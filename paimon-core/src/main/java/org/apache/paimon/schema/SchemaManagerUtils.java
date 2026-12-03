@@ -1061,6 +1061,22 @@ final class SchemaManagerUtils {
                 .collect(Collectors.toList());
     }
 
+    static void checkDynamicTableOption(
+            Map<String, String> options, String key, @Nullable String oldValue, String newValue) {
+        // A job that enables this option can write -D records that other jobs cannot merge.
+        if (PARTIAL_UPDATE_REMOVE_RECORD_ON_DELETE.key().equals(key)) {
+            if (Boolean.parseBoolean(oldValue) != Boolean.parseBoolean(newValue)) {
+                throw new UnsupportedOperationException(
+                        String.format(
+                                "Option '%s' cannot be changed by dynamic options, "
+                                        + "please use ALTER TABLE instead.",
+                                key));
+            }
+            return;
+        }
+        checkAlterTableOption(options, key, oldValue, newValue);
+    }
+
     static void checkAlterTableOption(
             Map<String, String> options, String key, @Nullable String oldValue, String newValue) {
         if (CoreOptions.IMMUTABLE_OPTIONS.contains(key)) {

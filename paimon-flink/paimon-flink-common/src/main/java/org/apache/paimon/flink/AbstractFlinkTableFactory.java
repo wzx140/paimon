@@ -215,7 +215,7 @@ public abstract class AbstractFlinkTableFactory
                                             schema.primaryKeys(),
                                             schema.partitionKeys());
                     if (!unchanged) {
-                        SchemaManager.checkAlterTableOption(
+                        SchemaManager.checkDynamicTableOption(
                                 preflightOptions, key, oldValue, newValue);
                     }
                 });
